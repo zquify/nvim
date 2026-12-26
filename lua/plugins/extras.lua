@@ -11,7 +11,19 @@ return {
     -- Smear cursor animation
     {
         "sphamba/smear-cursor.nvim",
-        opts = {},
+        opts = {
+            -- Default is 0.6
+            stiffness = 0.9,
+
+            -- Default is 0.45
+            trailing_stiffness = 0.35,
+
+            -- Default is 0.85
+            damping = 0.95,
+
+            trailing_stiffness_insert_mode = 0.3,
+            distance_stop_animating = 0.1,
+        },
     },
 
     -- Highlight word under cursor
@@ -22,7 +34,7 @@ return {
 
     -- Milli
     {
-        "Amansingh-afk/milli.nvim",
+        "amansingh-afk/milli.nvim",
         opts = {},
     },
 
@@ -42,6 +54,5 @@ return {
         ---@module "ibl"
         ---@type ibl.config
         opts = {},
-    }
-
+    },
 }
