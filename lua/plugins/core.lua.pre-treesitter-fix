@@ -1,0 +1,225 @@
+return {
+    -- Fuzzy finder
+    {
+        "nvim-telescope/telescope.nvim",
+        dependencies = { "nvim-lua/plenary.nvim" },
+        config = function()
+            require("telescope").setup({})
+        end,
+    },
+
+    -- Keybinding helper
+    {
+        "folke/which-key.nvim",
+        event = "VeryLazy",
+        opts = {},
+    },
+
+    -- Status line
+    {
+        "nvim-lualine/lualine.nvim",
+        dependencies = { "nvim-tree/nvim-web-devicons" },
+        config = function()
+            require("lualine").setup({
+                options = {
+                    theme = "tokyonight",
+                    globalstatus = true,
+                    section_separators = { left = "", right = "" },
+                    component_separators = { left = "│", right = "│" },
+                },
+
+                sections = {
+                    lualine_a = { "mode" },
+                    lualine_b = { "branch", "diff", "diagnostics" },
+                    lualine_c = { { "filename", path = 1 } },
+                    lualine_x = { "encoding", "fileformat", "filetype" },
+                    lualine_y = { "progress" },
+                    lualine_z = { "location" },
+                },
+            })
+        end,
+    },
+
+    -- Git change indicators
+    {
+        "lewis6991/gitsigns.nvim",
+        event = { "BufReadPre", "BufNewFile" },
+        opts = {},
+    },
+
+    -- File explorer
+    {
+        "nvim-tree/nvim-tree.lua",
+        dependencies = { "nvim-tree/nvim-web-devicons" },
+        config = function()
+            require("nvim-tree").setup({})
+        end,
+    },
+
+    -- Snacks + Milli Dashboard
+    {
+        "folke/snacks.nvim",
+        priority = 1000,
+        lazy = false,
+        dependencies = {
+            "amansingh-afk/milli.nvim",
+        },
+
+        opts = function()
+            local splash = require("milli").load({
+                splash = "skulltwo",
+            })
+
+            return {
+                dashboard = {
+                    enabled = true,
+
+                    preset = {
+                        header = table.concat(splash.frames[1], "\n"),
+
+                        keys = {
+                            {
+                                icon = " ",
+                                key = "f",
+                                desc = "Find File",
+                                action = ":Telescope find_files",
+                            },
+                            {
+                                icon = " ",
+                                key = "n",
+                                desc = "New File",
+                                action = ":ene | startinsert",
+                            },
+                            {
+                                icon = " ",
+                                key = "g",
+                                desc = "Find Text",
+                                action = ":Telescope live_grep",
+                            },
+                            {
+                                icon = " ",
+                                key = "r",
+                                desc = "Recent Files",
+                                action = ":Telescope oldfiles",
+                            },
+                            {
+                                icon = "󰒲 ",
+                                key = "l",
+                                desc = "Lazy",
+                                action = ":Lazy",
+                            },
+                        },
+                    },
+
+                    sections = {
+                        {
+                            section = "header",
+                            padding = 1,
+                        },
+                        {
+                            section = "keys",
+                            gap = 1,
+                            padding = 1,
+                        },
+                        {
+                            icon = " ",
+                            title = "Recent Files",
+                            section = "recent_files",
+                            indent = 2,
+                            padding = 1,
+                        },
+                        {
+                            icon = " ",
+                            title = "Projects",
+                            section = "projects",
+                            indent = 2,
+                            padding = 1,
+                        },
+                        {
+                            section = "startup",
+                        },
+                    },
+                },
+            }
+        end,
+
+        config = function(_, opts)
+            require("snacks").setup(opts)
+
+            require("milli").snacks({
+                splash = "skulltwo",
+                loop = true,
+            })
+        end,
+    },
+
+    -- Colorizer
+    {
+        "catgoose/nvim-colorizer.lua",
+        event = { "BufReadPre", "BufNewFile" },
+        opts = {},
+    },
+
+    -- Themery
+    {
+        "zaldih/themery.nvim",
+        lazy = false,
+        config = function()
+            require("themery").setup({
+                themes = {
+                    "tokyonight",
+                    "catppuccin",
+                    "kanagawa",
+                    "gruvbox",
+                    "rose-pine",
+                    "everforest",
+                    "nightfox",
+                    "oxocarbon",
+                    "luna",
+                    "carbonfox",
+                },
+                livePreview = true,
+            })
+        end,
+    },
+
+
+-- Treesitter (new main branch API)
+{
+    "nvim-treesitter/nvim-treesitter",
+    branch = "master",
+    lazy = false,
+    build = ":TSUpdate",
+    config = function()
+        require("nvim-treesitter").setup({})
+
+        require("nvim-treesitter").install({
+            "c",
+            "cpp",
+            "lua",
+            "python",
+            "javascript",
+            "gdscript",
+            "typescript",
+            "bash",
+            "json",
+            "html",
+            "css",
+            "rust",
+            "go",
+            "yaml",
+            "toml",
+            "markdown",
+        })
+
+        vim.api.nvim_create_autocmd("FileType", {
+            callback = function(args)
+                local ok, parser = pcall(vim.treesitter.get_parser, args.buf)
+                if ok and parser then
+                    vim.treesitter.start(args.buf)
+                end
+            end,
+        })
+    end,
+},
+}
