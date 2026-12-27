@@ -176,8 +176,18 @@ return {
     {
         "catgoose/nvim-colorizer.lua",
         event = { "BufReadPre", "BufNewFile" },
-        opts = {},
+        opts = {
+            options = {
+                parsers = {
+                    hex = {
+                        default = true,
+                        aarrggbb = true,
+                    },
+                },
+            },
+        },
     },
+
 
     -- Themery
     {
