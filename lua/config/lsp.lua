@@ -65,4 +65,4 @@ vim.lsp.config("gdscript", {
     root_markers = { "project.godot" },
 })
 
-vim.lsp.enable("gdscript")
+vim.lsp.enable("gdscript", "lua_ls")

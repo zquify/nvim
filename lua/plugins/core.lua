@@ -67,302 +67,302 @@ return {
                             api.tree.change_root(node.absolute_path)
                         end
                     end, {
-                        buffer = bufnr,
-                        desc = "Change NvimTree root to directory under cursor",
-                    })
-                end,
-            })
-        end,
+                    buffer = bufnr,
+                    desc = "Change NvimTree root to directory under cursor",
+                })
+            end,
+        })
+    end,
+},
+
+-- Snacks + Milli Dashboard
+{
+    "folke/snacks.nvim",
+    priority = 1000,
+    lazy = false,
+    dependencies = {
+        "amansingh-afk/milli.nvim",
     },
 
-    -- Snacks + Milli Dashboard
-    {
-        "folke/snacks.nvim",
-        priority = 1000,
-        lazy = false,
-        dependencies = {
-            "amansingh-afk/milli.nvim",
-        },
+    opts = function()
+        local splash = require("milli").load({
+            splash = "skulltwo",
+        })
 
-        opts = function()
-            local splash = require("milli").load({
-                splash = "skulltwo",
-            })
+        return {
+            dashboard = {
+                enabled = true,
 
-            return {
-                dashboard = {
-                    enabled = true,
+                preset = {
+                    header = table.concat(splash.frames[1], "\n"),
 
-                    preset = {
-                        header = table.concat(splash.frames[1], "\n"),
-
-                        keys = {
-                            {
-                                icon = " ",
-                                key = "f",
-                                desc = "Find File",
-                                action = ":Telescope find_files",
-                            },
-                            {
-                                icon = " ",
-                                key = "n",
-                                desc = "New File",
-                                action = ":ene | startinsert",
-                            },
-                            {
-                                icon = " ",
-                                key = "g",
-                                desc = "Find Text",
-                                action = ":Telescope live_grep",
-                            },
-                            {
-                                icon = " ",
-                                key = "r",
-                                desc = "Recent Files",
-                                action = ":Telescope oldfiles",
-                            },
-                            {
-                                icon = "󰒲 ",
-                                key = "l",
-                                desc = "Lazy",
-                                action = ":Lazy",
-                            },
-                        },
-                    },
-
-                    sections = {
+                    keys = {
                         {
-                            section = "header",
-                            padding = 1,
+                            icon = " ",
+                            key = "f",
+                            desc = "Find File",
+                            action = ":Telescope find_files",
                         },
                         {
-                            section = "keys",
-                            gap = 1,
-                            padding = 1,
+                            icon = " ",
+                            key = "n",
+                            desc = "New File",
+                            action = ":ene | startinsert",
+                        },
+                        {
+                            icon = " ",
+                            key = "g",
+                            desc = "Find Text",
+                            action = ":Telescope live_grep",
                         },
                         {
                             icon = " ",
-                            title = "Recent Files",
-                            section = "recent_files",
-                            indent = 2,
-                            padding = 1,
+                            key = "r",
+                            desc = "Recent Files",
+                            action = ":Telescope oldfiles",
                         },
                         {
-                            icon = " ",
-                            title = "Projects",
-                            section = "projects",
-                            indent = 2,
-                            padding = 1,
-                        },
-                        {
-                            section = "startup",
+                            icon = "󰒲 ",
+                            key = "l",
+                            desc = "Lazy",
+                            action = ":Lazy",
                         },
                     },
                 },
-            }
-        end,
 
-        config = function(_, opts)
-            require("snacks").setup(opts)
-
-            require("milli").snacks({
-                splash = "skulltwo",
-                loop = true,
-            })
-        end,
-    },
-
-    -- Colorizer
-    {
-        "catgoose/nvim-colorizer.lua",
-        event = { "BufReadPre", "BufNewFile" },
-        opts = {
-            options = {
-                parsers = {
-                    hex = {
-                        default = true,
-                        aarrggbb = true,
+                sections = {
+                    {
+                        section = "header",
+                        padding = 1,
                     },
+                    {
+                        section = "keys",
+                        gap = 1,
+                        padding = 1,
+                    },
+                    {
+                        icon = " ",
+                        title = "Recent Files",
+                        section = "recent_files",
+                        indent = 2,
+                        padding = 1,
+                    },
+                    {
+                        icon = " ",
+                        title = "Projects",
+                        section = "projects",
+                        indent = 2,
+                        padding = 1,
+                    },
+                    {
+                        section = "startup",
+                    },
+                },
+            },
+        }
+    end,
+
+    config = function(_, opts)
+        require("snacks").setup(opts)
+
+        require("milli").snacks({
+            splash = "skulltwo",
+            loop = true,
+        })
+    end,
+},
+
+-- Colorizer
+{
+    "catgoose/nvim-colorizer.lua",
+    event = { "BufReadPre", "BufNewFile" },
+    opts = {
+        options = {
+            parsers = {
+                hex = {
+                    default = true,
+                    aarrggbb = true,
                 },
             },
         },
     },
+},
 
 
-    -- Themery
-    {
-        "zaldih/themery.nvim",
-        lazy = false,
-        priority = 1000,
-        config = function()
-            require("themery").setup({
-                themes = {
-                    -- Tokyo Night
-                    "tokyonight",
-                    "tokyonight-night",
-                    "tokyonight-storm",
-                    "tokyonight-moon",
-                    "tokyonight-day",
+-- Themery
+{
+    "zaldih/themery.nvim",
+    lazy = false,
+    priority = 1000,
+    config = function()
+        require("themery").setup({
+            themes = {
+                -- Tokyo Night
+                "tokyonight",
+                "tokyonight-night",
+                "tokyonight-storm",
+                "tokyonight-moon",
+                "tokyonight-day",
 
-                    -- Catppuccin
-                    "catppuccin",
-                    "catppuccin-latte",
-                    "catppuccin-frappe",
-                    "catppuccin-macchiato",
-                    "catppuccin-mocha",
+                -- Catppuccin
+                "catppuccin",
+                "catppuccin-latte",
+                "catppuccin-frappe",
+                "catppuccin-macchiato",
+                "catppuccin-mocha",
 
-                    -- Kanagawa
-                    "kanagawa",
-                    "kanagawa-wave",
-                    "kanagawa-dragon",
-                    "kanagawa-lotus",
+                -- Kanagawa
+                "kanagawa",
+                "kanagawa-wave",
+                "kanagawa-dragon",
+                "kanagawa-lotus",
 
-                    -- Kanagawa Paper
-                    "kanagawa-paper",
-                    "kanagawa-paper-ink",
-                    "kanagawa-paper-canvas",
+                -- Kanagawa Paper
+                "kanagawa-paper",
+                "kanagawa-paper-ink",
+                "kanagawa-paper-canvas",
 
-                    -- Gruvbox
-                    "gruvbox",
-                    "gruvbox-material",
+                -- Gruvbox
+                "gruvbox",
+                "gruvbox-material",
 
-                    -- Rose Pine
-                    "rose-pine",
-                    "rose-pine-main",
-                    "rose-pine-moon",
-                    "rose-pine-dawn",
+                -- Rose Pine
+                "rose-pine",
+                "rose-pine-main",
+                "rose-pine-moon",
+                "rose-pine-dawn",
 
-                    -- Everforest
-                    "everforest",
+                -- Everforest
+                "everforest",
 
-                    -- Nightfox
-                    "nightfox",
-                    "dayfox",
-                    "dawnfox",
-                    "duskfox",
-                    "nordfox",
-                    "terafox",
-                    "carbonfox",
+                -- Nightfox
+                "nightfox",
+                "dayfox",
+                "dawnfox",
+                "duskfox",
+                "nordfox",
+                "terafox",
+                "carbonfox",
 
-                    -- Oxocarbon
-                    "oxocarbon",
+                -- Oxocarbon
+                "oxocarbon",
 
-                    -- Luna
-                    "luna",
+                -- Luna
+                "luna",
 
-                    -- OneDark
-                    "onedark",
+                -- OneDark
+                "onedark",
 
-                    -- Nord
-                    "nord",
-                    "nordic",
+                -- Nord
+                "nord",
+                "nordic",
 
-                    -- Dracula
-                    "dracula",
+                -- Dracula
+                "dracula",
 
-                    -- GitHub
-                    "github_dark",
-                    "github_dark_dimmed",
-                    "github_light",
-                    "github_light_default",
-                    "github_dark_default",
-                    "github_dark_high_contrast",
+                -- GitHub
+                "github_dark",
+                "github_dark_dimmed",
+                "github_light",
+                "github_light_default",
+                "github_dark_default",
+                "github_dark_high_contrast",
 
-                    -- Solarized
-                    "solarized",
-                    "solarized-osaka",
+                -- Solarized
+                "solarized",
+                "solarized-osaka",
 
-                    -- Melange
-                    "melange",
+                -- Melange
+                "melange",
 
-                    -- Monokai
-                    "monokai",
-                    "monokai_pro",
-                    "monokai_ristretto",
-                    "monokai_soda",
+                -- Monokai
+                "monokai",
+                "monokai_pro",
+                "monokai_ristretto",
+                "monokai_soda",
 
-                    -- Material
-                    "material",
-                    "material-darker",
-                    "material-deep-ocean",
-                    "material-oceanic",
-                    "material-palenight",
-                    "material-lighter",
+                -- Material
+                "material",
+                "material-darker",
+                "material-deep-ocean",
+                "material-oceanic",
+                "material-palenight",
+                "material-lighter",
 
-                    -- Moonfly / Nightfly
-                    "moonfly",
-                    "nightfly",
+                -- Moonfly / Nightfly
+                "moonfly",
+                "nightfly",
 
-                    -- Cyberdream
-                    "cyberdream",
+                -- Cyberdream
+                "cyberdream",
 
-                    -- Lackluster
-                    "lackluster",
+                -- Lackluster
+                "lackluster",
 
-                    -- Miasma
-                    "miasma",
+                -- Miasma
+                "miasma",
 
-                    -- Zenbones
-                    "zenbones",
-                    "zenwritten",
+                -- Zenbones
+                "zenbones",
+                "zenwritten",
 
-                    -- Poimandres
-                    "poimandres",
+                -- Poimandres
+                "poimandres",
 
-                    -- Fluoromachine
-                    "fluoromachine",
+                -- Fluoromachine
+                "fluoromachine",
 
-                    -- VSCode
-                    "vscode",
+                -- VSCode
+                "vscode",
 
-                    -- Everblush
-                    "everblush",
+                -- Everblush
+                "everblush",
 
-                    -- Darkplus
-                    "darkplus",
+                -- Darkplus
+                "darkplus",
 
-                    -- Edge
-                    "edge",
+                -- Edge
+                "edge",
 
-                    -- Ayu
-                    "ayu",
-                    "ayu-dark",
-                    "ayu-mirage",
-                    "ayu-light",
+                -- Ayu
+                "ayu",
+                "ayu-dark",
+                "ayu-mirage",
+                "ayu-light",
 
-                    -- Modus
-                    "modus",
-                    "modus_operandi",
-                    "modus_vivendi",
+                -- Modus
+                "modus",
+                "modus_operandi",
+                "modus_vivendi",
 
-                    -- Sonokai
-                    "sonokai",
-                },
-                livePreview = true,
-            })
-        end,
-    },
+                -- Sonokai
+                "sonokai",
+            },
+            livePreview = true,
+        })
+    end,
+},
 
-    -- Treesitter (Neovim 0.12 API)
-    {
-        "nvim-treesitter/nvim-treesitter",
-        branch = "main",
-        lazy = false,
-        build = ":TSUpdate",
-        config = function()
-            require("nvim-treesitter").setup({})
+-- Treesitter (Neovim 0.12 API)
+{
+    "nvim-treesitter/nvim-treesitter",
+    branch = "main",
+    lazy = false,
+    build = ":TSUpdate",
+    config = function()
+        require("nvim-treesitter").setup({})
 
-            vim.api.nvim_create_autocmd("FileType", {
-                pattern = {
-                    "c", "cpp", "lua", "python", "javascript",
-                    "gdscript", "typescript", "bash", "json",
-                    "html", "css", "rust", "go", "yaml",
-                    "toml", "markdown",
-                },
-                callback = function(args)
-                    pcall(vim.treesitter.start, args.buf)
-                end,
-            })
-        end,
-    },
+        vim.api.nvim_create_autocmd("FileType", {
+            pattern = {
+                "c", "cpp", "lua", "python", "javascript",
+                "gdscript", "typescript", "bash", "json",
+                "html", "css", "rust", "go", "yaml",
+                "toml", "markdown",
+            },
+            callback = function(args)
+                pcall(vim.treesitter.start, args.buf)
+            end,
+        })
+    end,
+},
 }
